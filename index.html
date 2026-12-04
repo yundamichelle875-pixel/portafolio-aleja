@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============ SEO ============
+       Si publicas en un dominio distinto a GitHub Pages, reemplaza
+       https://alejayunda.vercel.app/ en: canonical, og:url,
+       og:image, twitter:image, JSON-LD, robots.txt y sitemap.xml. -->
+  <title>Aleja Yunda | Portafolio de Desarrolladora de Software</title>
+  <meta name="description" content="Portafolio profesional de Aleja Yunda, desarrolladora de software y aprendiz del SENA en Análisis y Desarrollo de Software. Conoce mis habilidades, proyectos y tecnologías.">
+  <meta name="author" content="Aleja Yunda">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://alejayunda.vercel.app/">
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Aleja Yunda">
+  <meta property="og:title" content="Aleja Yunda | Desarrolladora de Software">
+  <meta property="og:description" content="Portafolio profesional de Aleja Yunda, desarrolladora de software y aprendiz del SENA en Análisis y Desarrollo de Software.">
+  <meta property="og:url" content="https://alejayunda.vercel.app/">
+  <meta property="og:image" content="https://alejayunda.vercel.app/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aleja Yunda, Desarrolladora de Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aleja Yunda | Desarrolladora de Software">
+  <meta name="twitter:description" content="Portafolio profesional de Aleja Yunda, desarrolladora de software y aprendiz del SENA.">
+  <meta name="twitter:image" content="https://alejayunda.vercel.app/assets/img/og-image.png">
+
+  <!-- Iconos y color del navegador -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#fbf6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1317" media="(prefers-color-scheme: dark)">
+
+  <!-- Datos estructurados (Person + WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://alejayunda.vercel.app/#aleja",
+        "name": "Aleja Yunda",
+        "jobTitle": "Desarrolladora de Software",
+        "description": "Desarrolladora de software y aprendiz del SENA en el programa Tecnólogo en Análisis y Desarrollo de Software.",
+        "url": "https://alejayunda.vercel.app/",
+        "image": "https://alejayunda.vercel.app/assets/img/og-image.png",
+        "sameAs": ["https://github.com/yundamichelle875-pixel"],
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "SENA — Servicio Nacional de Aprendizaje",
+          "url": "https://www.sena.edu.co/"
+        },
+        "knowsAbout": ["JavaScript", "HTML", "CSS", "React", "React Native", "Node.js", "Python", "C++", "MySQL", "PostgreSQL", "Git", "GitHub", "Firebase"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Aleja Yunda",
+        "url": "https://alejayunda.vercel.app/",
+        "inLanguage": "es",
+        "author": { "@id": "https://alejayunda.vercel.app/#aleja" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tema guardado antes de pintar (evita parpadeo) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('aleja-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      // La página de bienvenida (dalia) se muestra siempre al abrir el sitio.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+
+  <!-- Tipografías alojadas en el proyecto: Cormorant Garamond (títulos) + Manrope (texto) -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="intro-active">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo vivo: aurora de color + textura + constelación de pétalos (js/background.js) -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <canvas class="garden-bg" id="garden-bg" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== PÁGINA DE BIENVENIDA =====================
+       Una dalia florece y da la bienvenida. El botón abre el portafolio.
+       Se omite si el enlace trae un #ancla (ej. /#proyectos). -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-name">
+    <div class="intro-top">
+      <span class="intro-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15" stroke="var(--leaf)" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M16 16c-4.2 0-7-3-7-7.4 0-1.6.4-3.3 1-4.6l3 2.6L16 3l3 3.6 3-2.6c.6 1.3 1 3 1 4.6 0 4.4-2.8 7.4-7 7.4Z" fill="var(--accent)"/></svg>
+        Aleja Yunda
+      </span>
+      <span class="intro-meta">Portafolio profesional</span>
+    </div>
+
+    <div class="intro-stage">
+      <div class="intro-dahlia" id="intro-dahlia" aria-hidden="true">
+        <span class="dahlia-halo"></span>
+        <span class="dahlia-orbit"></span>
+        <span class="dahlia-orbit o2"></span>
+      </div>
+      <div class="intro-copy">
+        <p class="intro-eyebrow">Te doy la bienvenida a mi portafolio</p>
+        <p class="intro-name" id="intro-name"><span class="split">Aleja</span> <em class="split">Yunda</em></p>
+        <p class="intro-role">Desarrolladora de Software <span aria-hidden="true">·</span> Aprendiz SENA</p>
+        <button class="intro-enter" id="intro-enter" type="button">
+          <span>Entrar al portafolio</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="intro-bottom">
+      <span>Creo, desarrollo y convierto ideas en experiencias digitales.</span>
+      <span class="intro-key">Presiona <kbd>Enter</kbd> para entrar</span>
+    </div>
+  </div>
+
+  <!-- ===================== ENCABEZADO (barra flotante) ===================== -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Aleja Yunda, ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 29V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M16 23c-3.5-.5-6-2.6-6.6-5.6 3 .1 5.6 2 6.6 5.6Z" fill="var(--leaf)"/>
+          <path d="M16 16c-4.2 0-7-3-7-7.4 0-1.6.4-3.3 1-4.6l3 2.6L16 3l3 3.6 3-2.6c.6 1.3 1 3 1 4.6 0 4.4-2.8 7.4-7 7.4Z" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Aleja Yunda</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio" data-nav>Inicio</a></li>
+          <li><a href="#sobre-mi" data-nav>Sobre mí</a></li>
+          <li><a href="#formacion" data-nav>Formación</a></li>
+          <li><a href="#experiencia" data-nav>Experiencia</a></li>
+          <li><a href="#habilidades" data-nav>Habilidades</a></li>
+          <li><a href="#proyectos" data-nav>Proyectos</a></li>
+          <li><a href="#contacto" data-nav>Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-cta" href="#contacto">Contáctame</a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Cambiar a modo nocturno" title="Cambiar tema">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== INICIO / HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="code-tag">&lt;portafolio&gt;</span> Desarrolladora de Software</p>
+          <h1 class="hero-title" id="hero-title">Aleja <em>Yunda</em></h1>
+          <p class="hero-role">Desarrolladora de Software · Aprendiz SENA en Análisis y Desarrollo de Software</p>
+          <p class="hero-quote">Creo, desarrollo y convierto ideas en experiencias digitales.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">
+              Explorar mi portafolio
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contacto">Contáctame</a>
+          </div>
+
+          <ul class="hero-social" aria-label="Perfiles y contacto">
+            <li>
+              <a href="https://github.com/yundamichelle875-pixel" target="_blank" rel="noopener noreferrer me" aria-label="GitHub de Aleja Yunda">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="mailto:yundamichelle875@gmail.com" aria-label="Enviar correo a Aleja Yunda">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                Correo
+              </a>
+            </li>
+            <li class="hero-status"><span class="dot" aria-hidden="true"></span> Abierta a oportunidades de práctica</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <picture>
+            <source srcset="assets/img/aleja-yunda.webp" type="image/webp">
+            <img class="portrait" src="assets/img/aleja-yunda.png" width="900" height="1080" alt="Retrato ilustrado de Aleja Yunda rodeada de una dalia rosa" fetchpriority="high">
+          </picture>
+          <div class="float-chip chip-a" aria-hidden="true">
+            <span class="chip-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5-9 5-9-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <span><strong>SENA</strong><small>Análisis y Desarrollo de Software</small></span>
+          </div>
+          <div class="float-chip chip-b" aria-hidden="true">
+            <span class="chip-icon code">&lt;/&gt;</span>
+            <span><strong>13 tecnologías</strong><small>Web · Móvil · Bases de datos</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Cinta de tecnologías -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee m-back"><div class="marquee-track"><span>JavaScript</span><i></i><span>React</span><i></i><span>React Native</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>C++</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Firebase</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>HTML</span><i></i><span>CSS</span><i></i><span>JavaScript</span><i></i><span>React</span><i></i><span>React Native</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>C++</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Firebase</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>HTML</span><i></i><span>CSS</span><i></i></div></div>
+      <div class="marquee m-front"><div class="marquee-track"><span>JavaScript</span><i></i><span>React</span><i></i><span>React Native</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>C++</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Firebase</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>HTML</span><i></i><span>CSS</span><i></i><span>JavaScript</span><i></i><span>React</span><i></i><span>React Native</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>C++</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Firebase</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>HTML</span><i></i><span>CSS</span><i></i></div></div>
+    </div>
+
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section class="section about" id="sobre-mi" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <header class="section-head reveal">
+          <p class="kicker"><span>01</span> Sobre mí</p>
+          <h2 id="about-title">Construyendo mi camino en el <em>desarrollo de software</em></h2>
+          <blockquote class="pull-quote">
+            “Me gusta entender el problema, ordenar la información y convertirla en algo que funcione.”
+          </blockquote>
+        </header>
+
+        <div class="about-body reveal">
+          <p class="lead">Soy <strong>Aleja Yunda</strong>, aprendiz del programa <strong>Tecnólogo en Análisis y Desarrollo de Software</strong> del SENA. Estoy construyendo mi camino profesional en el desarrollo de software, aprendiendo a transformar necesidades reales en aplicaciones claras y funcionales.</p>
+          <p>Me interesa todo el proceso: entender lo que se necesita, organizar la información, diseñar la interfaz y escribir el código que lo hace funcionar. Disfruto especialmente los proyectos que resuelven tareas cotidianas, como administrar un inventario o apoyar los cálculos de un taller.</p>
+          <p>Aprendo practicando. Cada proyecto académico es una oportunidad para mejorar mi lógica, conocer nuevas herramientas y escribir código más ordenado. Mi objetivo es crecer como desarrolladora dentro de un equipo donde pueda aportar, seguir aprendiendo y construir software de calidad.</p>
+
+          <ul class="values" aria-label="Cómo trabajo">
+            <li class="spot">
+              <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <strong>Organización</strong>
+              <span>Planifico antes de programar y mantengo mis proyectos ordenados.</span>
+            </li>
+            <li class="spot">
+              <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <strong>Curiosidad</strong>
+              <span>Investigo, pruebo y pregunto hasta entender cómo funcionan las cosas.</span>
+            </li>
+            <li class="spot">
+              <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+              <strong>Cuidado por el detalle</strong>
+              <span>Me importa que lo que entrego funcione bien y se vea bien.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FORMACIÓN ===================== -->
+    <section class="section education" id="formacion" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="kicker"><span>02</span> Formación</p>
+          <h2 id="edu-title">Formación <em>académica</em></h2>
+        </header>
+
+        <article class="edu-card reveal">
+          <div class="edu-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="seal-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+              <text font-size="8.4" fill="currentColor"><textPath href="#seal-circle" textLength="272" lengthAdjust="spacing">SENA · ANÁLISIS Y DESARROLLO DE SOFTWARE ·</textPath></text>
+              <path d="M60 80V52" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M60 52c-7 0-11-5-11-12 0-3 1-6 2-8l4 3 5-6 5 6 4-3c1 2 2 5 2 8 0 7-4 12-11 12Z" fill="var(--accent)"/>
+              <path d="M60 72c-5-1-8-4-9-9 5 .4 8 3.6 9 9Z" fill="var(--leaf)"/>
+            </svg>
+          </div>
+
+          <div class="edu-content">
+            <p class="edu-status"><span class="dot" aria-hidden="true"></span> En formación</p>
+            <h3>Tecnólogo en Análisis y Desarrollo de Software</h3>
+            <p class="edu-inst">SENA — Servicio Nacional de Aprendizaje</p>
+            <!-- Si quieres, agrega aquí tus fechas reales, por ejemplo:
+                 <p class="edu-dates">2025 — 2027</p> -->
+            <p>Programa tecnológico orientado al ciclo completo del software: desde el análisis de las necesidades hasta el diseño, la construcción y la puesta en marcha de soluciones.</p>
+            <ul class="edu-topics" aria-label="Áreas de la formación">
+              <li>Análisis de requisitos</li>
+              <li>Diseño de software</li>
+              <li>Programación</li>
+              <li>Bases de datos</li>
+              <li>Desarrollo web y móvil</li>
+              <li>Control de versiones</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCIA ===================== -->
+    <section class="section experience" id="experiencia" aria-labelledby="exp-title">
+      <div class="container exp-grid">
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> Experiencia</p>
+          <h2 id="exp-title">Mi proceso <em>profesional</em></h2>
+          <p class="section-intro">Mi experiencia se está construyendo proyecto a proyecto. Aquí comparto, de forma honesta, el camino que estoy recorriendo.</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item spot reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <p class="tl-meta">Formación SENA · Proyectos académicos</p>
+            <h3>Desarrollo de proyectos de software</h3>
+            <p>Durante mi formación he desarrollado aplicaciones que parten de necesidades concretas, aplicando análisis, diseño y programación.</p>
+            <ul class="tl-list">
+              <li>Aplicación móvil de inventario con React Native y Firebase.</li>
+              <li>Proyecto de cálculos y procesos para un taller de motos con JavaScript, Node.js y HTML.</li>
+              <li>Diseño y desarrollo de este portafolio personal.</li>
+            </ul>
+          </li>
+
+          <!-- ======= ETAPA PRÁCTICA (EDITABLE) =======
+               Cuando tengas los datos, reemplaza este bloque por algo como:
+               <li class="tl-item spot reveal">
+                 <span class="tl-node" aria-hidden="true"></span>
+                 <p class="tl-meta">[Mes Año] — [Mes Año o "Actualidad"] · [Ciudad o Remoto]</p>
+                 <h3>[Tu cargo] · [Nombre de la empresa]</h3>
+                 <p>[Una frase sobre el área o el equipo en el que estás.]</p>
+                 <ul class="tl-list">
+                   <li>[Función o tarea real que realizas]</li>
+                   <li>[Tecnología o herramienta que usas]</li>
+                   <li>[Aprendizaje o logro concreto]</li>
+                 </ul>
+               </li>
+          -->
+          <li class="tl-item tl-upcoming reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <p class="tl-meta">Etapa productiva · SENA</p>
+            <h3>Etapa práctica</h3>
+            <p>Muy pronto compartiré aquí la empresa, el rol y los aprendizajes de mi etapa práctica como desarrolladora.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== HABILIDADES ===================== -->
+    <section class="section skills" id="habilidades" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="kicker"><span>04</span> Habilidades</p>
+          <h2 id="skills-title">Mi jardín de <em>tecnologías</em></h2>
+          <p class="section-intro">Cada flor representa una tecnología con la que trabajo. Toca una flor para verla florecer y conocer cómo la utilizo.</p>
+        </header>
+
+        <div class="garden-layout">
+          <ul class="garden reveal" id="garden" aria-label="Tecnologías">
+            <!-- Generado por js/garden.js. Sin JavaScript se muestra esta lista: -->
+            <li class="garden-fallback">JavaScript · HTML · CSS · React · React Native · Node.js · Python · C++ · MySQL · PostgreSQL · Git · GitHub · Firebase</li>
+          </ul>
+
+          <aside class="skill-panel reveal" id="skill-panel" aria-live="polite">
+            <div class="skill-panel-empty">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V24" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round"/><path d="M24 36c-6-1-9-4.5-10-10 5.5.5 9 4 10 10Z" fill="var(--leaf)"/><path d="M24 24c-5.5 0-9-4-9-10 0-2.5.8-5 1.6-6.4L20.5 11 24 6l3.5 5 3.9-3.4c.8 1.4 1.6 3.9 1.6 6.4 0 6-3.5 10-9 10Z" fill="var(--accent-soft)"/></svg>
+              <p>Selecciona una flor del jardín para conocer la tecnología que representa.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="soft-skills reveal">
+          <h3 class="soft-title">Habilidades personales</h3>
+          <ul class="soft-grid">
+            <li class="soft-card spot">
+              <span class="soft-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 28V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 20c-5 0-8-3-8-8 5 0 8 3 8 8ZM16 16c0-5 3-9 8-9 0 5-3 9-8 9Z" fill="var(--leaf-soft)" stroke="var(--leaf)" stroke-width="1.2"/></svg></span>
+              <h4>Aprendizaje rápido</h4>
+              <p>Me adapto a nuevas herramientas investigando, practicando y aplicando lo aprendido en proyectos.</p>
+            </li>
+            <li class="soft-card spot">
+              <span class="soft-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/><circle cx="21" cy="12" r="4" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/><path d="M4 26c1-4.5 4-7 7-7s5 1.5 5 1.5S18 19 21 19s6 2.5 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              <h4>Trabajo en equipo</h4>
+              <p>Valoro la comunicación clara, compartir avances y apoyar a mis compañeros para lograr objetivos comunes.</p>
+            </li>
+            <li class="soft-card spot">
+              <span class="soft-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="23" rx="3" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/><path d="m11 16 3.5 3.5L21.5 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h4>Responsabilidad</h4>
+              <p>Cumplo mis compromisos y tiempos de entrega, cuidando la calidad de lo que entrego.</p>
+            </li>
+            <li class="soft-card spot">
+              <span class="soft-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4a8 8 0 0 0-4.5 14.6V22h9v-3.4A8 8 0 0 0 16 4Z" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 26h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <h4>Resolución de problemas</h4>
+              <p>Analizo cada situación por partes para encontrar soluciones lógicas y funcionales.</p>
+            </li>
+            <li class="soft-card spot">
+              <span class="soft-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 16a10 10 0 0 1 17-7l3 3M26 16a10 10 0 0 1-17 7l-3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M26 6v6h-6M6 26v-6h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h4>Adaptabilidad</h4>
+              <p>Recibo la retroalimentación con apertura y ajusto mi forma de trabajo a lo que cada proyecto necesita.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="section projects" id="proyectos" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head split reveal">
+          <div>
+            <p class="kicker"><span>05</span> Proyectos</p>
+            <h2 id="projects-title">Proyectos <em>destacados</em></h2>
+          </div>
+          <p class="section-intro">Aplicaciones que he desarrollado durante mi formación, cada una con un propósito concreto.</p>
+        </header>
+
+        <div class="project-grid">
+          <!-- PROYECTO 1 -->
+          <article class="project-card spot reveal">
+            <div class="project-media">
+              <img src="assets/img/proyecto-inventario.png" width="640" height="420" loading="lazy" alt="Dashboard del sistema de inventario: indicadores de productos, stock bajo y agotados, gráfico de entradas y salidas y actividad reciente">
+              <span class="project-num" aria-hidden="true">01</span>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Aplicación web</p>
+              <h3>Sistema de inventario</h3>
+              <p>Sistema para que un pequeño negocio controle sus productos, existencias y movimientos de mercancía, reemplazando el cuaderno o el Excel.</p>
+              <ul class="project-features">
+                <li>Dashboard con indicadores y gráficos calculados en PostgreSQL.</li>
+                <li>Entradas, salidas y ajustes con historial confiable y alertas de stock bajo.</li>
+                <li>Inicio de sesión y roles (administrador y operador) protegidos con seguridad a nivel de fila (RLS).</li>
+              </ul>
+              <ul class="chips" aria-label="Tecnologías">
+                <li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>SCSS</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-btn" href="https://github.com/yundamichelle875-pixel/inventario-" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
+                  Código en GitHub
+                </a>
+                <a class="link-btn link-btn-soft" href="https://inventario-aleja.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Ver demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2 -->
+          <article class="project-card spot reveal">
+            <div class="project-media">
+              <!-- Reemplaza por una captura real: assets/img/proyecto-taller.png -->
+              <img src="assets/img/proyecto-taller.svg" width="640" height="420" loading="lazy" alt="Ilustración de la interfaz del proyecto de taller de motos con un formulario de cálculo de servicios">
+              <span class="project-num" aria-hidden="true">02</span>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Aplicación web</p>
+              <h3>Taller de motos</h3>
+              <p>Proyecto enfocado en los cálculos y procesos de un taller de motocicletas, para apoyar la organización del trabajo diario.</p>
+              <ul class="project-features">
+                <li>Cálculos relacionados con los servicios del taller.</li>
+                <li>Lógica de procesos desarrollada con JavaScript y Node.js.</li>
+                <li>Interfaz construida con HTML.</li>
+              </ul>
+              <ul class="chips" aria-label="Tecnologías">
+                <li>JavaScript</li><li>Node.js</li><li>HTML</li>
+              </ul>
+              <div class="project-links">
+                <!-- TODO: reemplaza por la URL exacta del repositorio -->
+                <a class="link-btn" href="https://github.com/yundamichelle875-pixel" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
+                  Código en GitHub
+                </a>
+                <span class="link-muted">Demo próximamente</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3 -->
+          <article class="project-card spot reveal">
+            <div class="project-media">
+              <img src="assets/img/proyecto-portafolio.svg" width="640" height="420" loading="lazy" alt="Ilustración del portafolio de Aleja Yunda en un navegador">
+              <span class="project-num" aria-hidden="true">03</span>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Sitio web</p>
+              <h3>Portafolio personal</h3>
+              <p>Esta página: diseñada y desarrollada para presentar mi perfil profesional, mis habilidades y mis proyectos.</p>
+              <ul class="project-features">
+                <li>Diseño responsive con modo claro y nocturno.</li>
+                <li>Jardín interactivo de habilidades en SVG animado.</li>
+                <li>Formulario de contacto funcional y SEO configurado.</li>
+              </ul>
+              <ul class="chips" aria-label="Tecnologías">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <!-- TODO: reemplaza por la URL exacta del repositorio del portafolio -->
+                <a class="link-btn" href="https://github.com/yundamichelle875-pixel" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
+                  Código en GitHub
+                </a>
+                <a class="link-btn link-btn-soft" href="#inicio">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  Estás aquí
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro reveal">
+          <p class="kicker"><span>06</span> Contacto</p>
+          <h2 id="contact-title">Hablemos y hagamos <em>florecer</em> una idea</h2>
+          <p class="section-intro">¿Tienes una oportunidad de práctica, un proyecto o simplemente quieres saludar? Escríbeme y te responderé lo antes posible.</p>
+
+          <ul class="contact-links">
+            <li>
+              <span class="cl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span>
+                <small>Correo</small>
+                <a href="mailto:yundamichelle875@gmail.com">yundamichelle875@gmail.com</a>
+              </span>
+            </li>
+            <li>
+              <span class="cl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg></span>
+              <span>
+                <small>GitHub</small>
+                <a href="https://github.com/yundamichelle875-pixel" target="_blank" rel="noopener noreferrer me">github.com/yundamichelle875-pixel</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- FORMULARIO (FormSubmit vía AJAX). Los mensajes llegan a yundamichelle875@gmail.com.
+             Tras activar, puedes cambiar el correo por el código aleatorio que te da FormSubmit. -->
+        <form class="contact-form spot reveal" id="contact-form" action="https://formsubmit.co/yundamichelle875@gmail.com" method="POST" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Tu nombre">
+              <p class="field-error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo electrónico</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tu@correo.com">
+              <p class="field-error" id="f-email-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-subject">Asunto <span class="optional">(opcional)</span></label>
+            <input id="f-subject" name="subject" type="text" maxlength="120" placeholder="Oportunidad de práctica, proyecto, saludo…">
+          </div>
+          <div class="field">
+            <label for="f-message">Mensaje</label>
+            <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Cuéntame en qué puedo ayudarte"></textarea>
+            <p class="field-error" id="f-message-err"></p>
+          </div>
+
+          <!-- Anti-spam (campo trampa, invisible para personas) -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-honey">No llenar este campo</label>
+            <input id="f-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn-primary btn-submit" type="submit">
+            <span class="btn-label">Enviar mensaje</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Aleja Yunda</p>
+        <p>Desarrolladora de Software · Aprendiz SENA</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="footer-nav">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="https://github.com/yundamichelle875-pixel" target="_blank" rel="noopener noreferrer me">GitHub</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© <span id="year">2026</span> Aleja Yunda. Diseñado y desarrollado con HTML, CSS y JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/background.js" defer></script>
+  <script src="js/garden.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

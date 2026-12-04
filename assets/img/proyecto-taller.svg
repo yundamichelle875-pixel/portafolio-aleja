@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="t">
+  <title id="t">Ilustración del proyecto de taller de motos</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e7dd"/><stop offset="1" stop-color="#f7dfe5"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#5a2035" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="600" cy="400" r="150" fill="#fff" opacity=".35"/>
+
+  <!-- Ventana del navegador -->
+  <g filter="url(#sh)">
+    <rect x="48" y="40" width="544" height="340" rx="18" fill="#fffdfb"/>
+  </g>
+  <path d="M48 58a18 18 0 0 1 18-18h508a18 18 0 0 1 18 18v14H48Z" fill="#f4e9ec"/>
+  <circle cx="70" cy="57" r="5" fill="#e8b4bf"/><circle cx="86" cy="57" r="5" fill="#f1d7a8"/><circle cx="102" cy="57" r="5" fill="#b9cfb2"/>
+  <rect x="140" y="50" width="200" height="14" rx="7" fill="#fff"/>
+
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <!-- Barra lateral -->
+    <rect x="48" y="72" width="120" height="308" fill="#2b1a20"/>
+    <path d="M48 362v0a18 18 0 0 0 18 18h102v-18Z" fill="#2b1a20"/>
+    <text x="64" y="102" font-size="12" font-weight="700" fill="#f5c7d1">Taller</text>
+    <rect x="64" y="122" width="88" height="22" rx="8" fill="#7a2340"/><text x="74" y="137" font-size="9" font-weight="600" fill="#fff">Cálculos</text>
+    <text x="74" y="166" font-size="9" fill="#cdb2b9">Servicios</text>
+    <text x="74" y="190" font-size="9" fill="#cdb2b9">Repuestos</text>
+    <text x="74" y="214" font-size="9" fill="#cdb2b9">Clientes</text>
+
+    <!-- Formulario -->
+    <text x="192" y="106" font-size="16" font-weight="700" fill="#2b1a20">Nuevo servicio</text>
+    <text x="192" y="136" font-size="9" font-weight="700" fill="#7a5f66">SERVICIO</text>
+    <rect x="192" y="142" width="200" height="28" rx="9" fill="#fff" stroke="#e7d6da"/>
+    <text x="202" y="160" font-size="10" fill="#2b1a20">Cambio de aceite</text>
+    <text x="192" y="192" font-size="9" font-weight="700" fill="#7a5f66">REPUESTOS</text>
+    <rect x="192" y="198" width="96" height="28" rx="9" fill="#fff" stroke="#e7d6da"/>
+    <text x="202" y="216" font-size="10" fill="#2b1a20">$ 45.000</text>
+    <text x="296" y="192" font-size="9" font-weight="700" fill="#7a5f66">MANO DE OBRA</text>
+    <rect x="296" y="198" width="96" height="28" rx="9" fill="#fff" stroke="#e7d6da"/>
+    <text x="306" y="216" font-size="10" fill="#2b1a20">$ 20.000</text>
+
+    <rect x="192" y="244" width="200" height="58" rx="12" fill="#f9e9ed"/>
+    <text x="206" y="266" font-size="9" font-weight="700" fill="#7a5f66">TOTAL</text>
+    <text x="206" y="290" font-size="20" font-weight="700" fill="#7a2340">$ 65.000</text>
+    <rect x="192" y="316" width="100" height="30" rx="15" fill="#7a2340"/><text x="242" y="335" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Calcular</text>
+  </g>
+
+  <!-- Motocicleta (línea) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- llantas -->
+    <circle cx="438" cy="282" r="30" fill="none" stroke="#2b1a20" stroke-width="7"/>
+    <circle cx="558" cy="282" r="30" fill="none" stroke="#2b1a20" stroke-width="7"/>
+    <circle cx="438" cy="282" r="9" fill="#e8b4bf" stroke="#7a2340" stroke-width="2"/>
+    <circle cx="558" cy="282" r="9" fill="#e8b4bf" stroke="#7a2340" stroke-width="2"/>
+    <!-- basculante y horquilla -->
+    <path d="M438 282l50-20" stroke="#7a2340" stroke-width="5" fill="none"/>
+    <path d="M558 282l-22-68" stroke="#7a2340" stroke-width="5" fill="none"/>
+    <!-- motor -->
+    <rect x="474" y="238" width="44" height="34" rx="8" fill="#7a2340"/>
+    <path d="M482 248h28M482 256h28M482 264h20" stroke="#e8b4bf" stroke-width="2"/>
+    <!-- escape -->
+    <path d="M478 274c-14 8-30 8-46 6" stroke="#b9a3a9" stroke-width="6" fill="none"/>
+    <!-- tanque y sillín -->
+    <path d="M496 236c0-16 14-26 36-24l8 22Z" fill="#c9667f"/>
+    <path d="M446 236c10-8 30-8 50 0v6h-50Z" fill="#2b1a20"/>
+    <path d="M446 242l-16 16" stroke="#7a2340" stroke-width="5"/>
+    <!-- manubrio y faro -->
+    <path d="M534 212l-6-16h18" stroke="#2b1a20" stroke-width="4" fill="none"/>
+    <circle cx="548" cy="222" r="7" fill="#f6e7d6" stroke="#2b1a20" stroke-width="2"/>
+  </g>
+  <g transform="translate(560 140)" font-family="Manrope, Segoe UI, sans-serif">
+    <circle r="22" fill="#e3ebdc"/>
+    <path d="M-8 6l12-12M-2-10a6 6 0 1 0 8 8" stroke="#4b6847" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
