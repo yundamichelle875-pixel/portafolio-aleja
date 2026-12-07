@@ -283,32 +283,31 @@
       return '<text x="12" y="16" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="' + (size || 9) + '" fill="currentColor">' + t + '</text>';
     },
     atom: '<ellipse cx="12" cy="12" rx="9.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
-    phoneAtom: '<rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="4.5" ry="1.8" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="12" cy="12" rx="4.5" ry="1.8" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="12" cy="12" rx="4.5" ry="1.8" transform="rotate(-60 12 12)" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10.5 19.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+    bolt: '<path d="M13.5 2.5 4.5 13.5h7l-1 8 9-11h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
     hex: '<path d="M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="7.5" fill="currentColor">JS</text>',
     db: function (t) {
       return '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="12" y="16" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="6.2" fill="currentColor">' + t + '</text>';
     },
     branch: '<circle cx="7" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 7.2v9.6M17 11.2c0 3-3 4-6.5 5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
-    github: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/>',
-    flame: '<path d="M12 21.5c-4 0-7-2.8-7-6.6 0-3.5 2.4-5.6 3.6-8.6.6 1.6 1.3 2.6 2.4 3.3.3-2.8 1.6-5.6 4-7.1-.4 3 .8 4.6 2.2 6.4 1.2 1.6 1.8 3.2 1.8 5.4 0 4.2-3 7.2-7 7.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.6 0-2.8-1.1-2.8-2.6 0-1.6 1.3-2.4 2.2-4 .8 1.4 3.4 2.3 3.4 4 0 1.5-1.2 2.6-2.8 2.6Z" fill="currentColor" opacity=".5"/>'
+    github: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/>'
   };
 
   var SKILLS = [
     { id: 'javascript', name: 'JavaScript', flower: 'dalia', cat: 'Lenguaje', icon: ICON.text('JS', 10),
       desc: 'El lenguaje con el que doy vida e interactividad a la web. Lo uso para manipular el DOM, validar formularios, consumir servicios con fetch y estructurar la lógica de mis proyectos.',
-      used: ['Taller de motos', 'Portafolio personal'] },
+      used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
     { id: 'html', name: 'HTML', flower: 'tulipan', cat: 'Lenguaje de marcado', icon: ICON.text('&lt;/&gt;', 8.5),
       desc: 'La base de toda página web. Escribo HTML semántico y accesible, pensando en la estructura del contenido, el SEO y la experiencia de quien navega.',
-      used: ['Taller de motos', 'Portafolio personal'] },
+      used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
     { id: 'css', name: 'CSS', flower: 'cerezo', cat: 'Estilos', icon: ICON.text('{ }', 9.5),
       desc: 'Con CSS doy forma a la identidad visual: diseño responsive con Flexbox y Grid, variables, animaciones y modos de color claro y oscuro.',
-      used: ['Portafolio personal'] },
+      used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
     { id: 'react', name: 'React', flower: 'lirio', cat: 'Biblioteca', icon: ICON.atom,
       desc: 'Biblioteca para construir interfaces a partir de componentes reutilizables. Me ayuda a organizar la interfaz en piezas pequeñas, con estado y propiedades claras.',
       used: ['Sistema de inventario', 'Taller de motos'] },
-    { id: 'react-native', name: 'React Native', flower: 'loto', cat: 'Desarrollo móvil', icon: ICON.phoneAtom,
-      desc: 'Lleva los conceptos de React al desarrollo de aplicaciones móviles. Con React Native construí mi aplicación de inventario.',
-      used: ['Aplicación de inventario'] },
+    { id: 'typescript', name: 'TypeScript', flower: 'loto', cat: 'Lenguaje', icon: ICON.text('TS', 10),
+      desc: 'JavaScript con tipos. Me ayuda a detectar errores antes de ejecutar el código y a describir con claridad los datos que maneja cada parte de la aplicación.',
+      used: ['Sistema de inventario', 'Taller de motos'] },
     { id: 'node', name: 'Node.js', flower: 'margarita', cat: 'Entorno de ejecución', icon: ICON.hex,
       desc: 'Entorno para ejecutar JavaScript fuera del navegador. Lo utilizo para escribir lógica del lado del servidor y scripts.',
       used: ['Sistema de inventario', 'Taller de motos'] },
@@ -326,13 +325,13 @@
       used: ['Sistema de inventario', 'Taller de motos'] },
     { id: 'git', name: 'Git', flower: 'magnolia', cat: 'Control de versiones', icon: ICON.branch,
       desc: 'Sistema de control de versiones con el que registro los cambios de mis proyectos, trabajo con ramas y mantengo un historial ordenado de mi código.',
-      used: [] },
+      used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
     { id: 'github', name: 'GitHub', flower: 'camelia', cat: 'Plataforma', icon: ICON.github,
       desc: 'Plataforma donde publico y organizo mis repositorios, documento mis proyectos y colaboro con otras personas.',
-      used: [] },
-    { id: 'firebase', name: 'Firebase', flower: 'cosmos', cat: 'Backend como servicio', icon: ICON.flame,
-      desc: 'Plataforma de Google para el backend de aplicaciones. La utilicé para almacenar los datos de mi aplicación de inventario.',
-      used: ['Aplicación de inventario'] }
+      used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
+    { id: 'supabase', name: 'Supabase', flower: 'cosmos', cat: 'Backend como servicio', icon: ICON.bolt,
+      desc: 'Plataforma sobre PostgreSQL que uso para el inicio de sesión, la base de datos y la seguridad por filas (RLS), de modo que cada usuario solo puede hacer lo que su rol le permite.',
+      used: ['Sistema de inventario', 'Taller de motos'] }
   ];
 
   /* ---------- Jardín de habilidades ---------- */
