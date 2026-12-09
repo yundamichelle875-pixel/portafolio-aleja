@@ -1286,7 +1286,7 @@ body.intro-leaving .intro-bottom { animation: fadeOut .5s var(--ease) forwards; 
 
 /* ---------- 9. PROYECTOS ---------- */
 .projects { background: transparent; }
-.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 .project-card {
   display: flex;
   flex-direction: column;
@@ -1476,9 +1476,6 @@ body.intro-leaving .intro-bottom { animation: fadeOut .5s var(--ease) forwards; 
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1120px) {
-  .project-grid { grid-template-columns: repeat(2, 1fr); }
-  .project-card:last-child { grid-column: 1 / -1; flex-direction: row; }
-  .project-card:last-child .project-media { flex: 0 0 48%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
   .soft-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -1500,8 +1497,6 @@ body.intro-leaving .intro-bottom { animation: fadeOut .5s var(--ease) forwards; 
 
 @media (max-width: 760px) {
   .project-grid { grid-template-columns: 1fr; }
-  .project-card:last-child { flex-direction: column; }
-  .project-card:last-child .project-media { flex: none; aspect-ratio: 64 / 42; border-right: 0; border-bottom: 1px solid var(--line); }
   .soft-grid { grid-template-columns: 1fr 1fr; }
   .edu-card { grid-template-columns: 1fr; text-align: left; }
   .edu-seal { width: 110px; }

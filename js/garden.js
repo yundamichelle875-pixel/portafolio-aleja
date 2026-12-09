@@ -304,7 +304,7 @@
       used: ['Sistema de inventario', 'Taller de motos', 'Portafolio personal'] },
     { id: 'react', name: 'React', flower: 'lirio', cat: 'Biblioteca', icon: ICON.atom,
       desc: 'Biblioteca para construir interfaces a partir de componentes reutilizables. Me ayuda a organizar la interfaz en piezas pequeñas, con estado y propiedades claras.',
-      used: ['Sistema de inventario', 'Taller de motos'] },
+      used: ['Sistema de inventario', 'Taller de motos', 'CookEasy'] },
     { id: 'typescript', name: 'TypeScript', flower: 'loto', cat: 'Lenguaje', icon: ICON.text('TS', 10),
       desc: 'JavaScript con tipos. Me ayuda a detectar errores antes de ejecutar el código y a describir con claridad los datos que maneja cada parte de la aplicación.',
       used: ['Sistema de inventario', 'Taller de motos'] },
