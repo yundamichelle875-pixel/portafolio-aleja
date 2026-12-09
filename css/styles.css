@@ -311,7 +311,6 @@ h3 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); }
   inset: -15%;
   z-index: 0;
   pointer-events: none;
-  filter: blur(80px) saturate(1.15);
   opacity: var(--aurora-o);
 }
 .aurora span {
@@ -320,11 +319,14 @@ h3 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); }
   height: 46vmax;
   border-radius: 50%;
   will-change: transform;
+  /* Borde difuminado con degradado radial: se ve igual que blur(80px) pero
+     el navegador no tiene que volver a desenfocar en cada cuadro. */
+  background: radial-gradient(closest-side, var(--c) 0%, var(--c) 38%, color-mix(in srgb, var(--c) 60%, transparent) 66%, transparent 100%) !important;
 }
-.aurora span:nth-child(1) { background: var(--aur-1); top: 0;   left: 50%; animation: aur1 28s ease-in-out infinite alternate; }
-.aurora span:nth-child(2) { background: var(--aur-2); top: 40%; left: 5%;  animation: aur2 34s ease-in-out infinite alternate; }
-.aurora span:nth-child(3) { background: var(--aur-3); top: 60%; left: 60%; width: 36vmax; height: 36vmax; animation: aur3 30s ease-in-out infinite alternate; }
-.aurora span:nth-child(4) { background: var(--aur-4); top: 5%;  left: 0;   width: 34vmax; height: 34vmax; animation: aur4 38s ease-in-out infinite alternate; }
+.aurora span:nth-child(1) { --c: var(--aur-1); top: 0;   left: 50%; animation: aur1 28s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { --c: var(--aur-2); top: 40%; left: 5%;  animation: aur2 34s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { --c: var(--aur-3); top: 60%; left: 60%; width: 36vmax; height: 36vmax; animation: aur3 30s ease-in-out infinite alternate; }
+.aurora span:nth-child(4) { --c: var(--aur-4); top: 5%;  left: 0;   width: 34vmax; height: 34vmax; animation: aur4 38s ease-in-out infinite alternate; }
 @keyframes aur1 { to { transform: translate(-30vw, 25vh) scale(1.15); } }
 @keyframes aur2 { to { transform: translate(35vw, -20vh) scale(.9); } }
 @keyframes aur3 { to { transform: translate(-25vw, -35vh) scale(1.2); } }
@@ -335,11 +337,10 @@ h3 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: .07;
+  opacity: .045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
 }
-[data-theme="dark"] .grain { mix-blend-mode: screen; opacity: .05; }
+[data-theme="dark"] .grain { opacity: .03; }
 
 /* ---------- 4b. BIENVENIDA (dalia) ---------- */
 .intro { display: none; }
